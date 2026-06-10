@@ -1,0 +1,11 @@
+{
+  "properties": {
+    "connectionParameters": {},
+    "iconBrandColor": "#1565c0",
+    "scriptOperations": [],
+    "capabilities": [],
+    "policyTemplateInstances": [],
+    "publisher": "Apex Twin - SmartPark",
+    "stackOwner": "SmartPark"
+  }
+}

@@ -1,0 +1,66 @@
+Login:
+  Control: Screen
+  Properties:
+    Fill: =RGBA(13, 71, 161, 1)
+  Children:
+    - LoginLogo:
+        Control: Label
+        Properties:
+          Text: ="SmartPark"
+          Color: =RGBA(255, 255, 255, 1)
+          Size: =28
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Center
+          X: =0
+          Y: =120
+          Width: =Parent.Width
+          Height: =50
+    - LoginSubtitle:
+        Control: Label
+        Properties:
+          Text: ="App del conductor"
+          Color: =RGBA(255, 255, 255, 0.8)
+          Align: =Align.Center
+          X: =0
+          Y: =172
+          Width: =Parent.Width
+          Height: =30
+    - EmailInput:
+        Control: TextInput
+        Properties:
+          HintText: ="Correo electrónico"
+          X: =30
+          Y: =250
+          Width: =Parent.Width - 60
+    - PwInput:
+        Control: TextInput
+        Properties:
+          HintText: ="Contraseña"
+          Mode: =TextMode.Password
+          X: =30
+          Y: =310
+          Width: =Parent.Width - 60
+    - LoginBtn:
+        Control: Button
+        Properties:
+          Text: ="Ingresar"
+          X: =30
+          Y: =380
+          Width: =Parent.Width - 60
+          Fill: =RGBA(0, 191, 165, 1)
+          OnSelect: |
+            =Set(gblAuth, SmartParkAPI.LoginDriver({email: Lower(Trim(EmailInput.Text)), password: PwInput.Text}));
+            If(
+                !IsBlank(gblAuth.token),
+                Set(gblToken, "Bearer " & gblAuth.token); Set(gblFullName, gblAuth.fullName); Navigate(Home, ScreenTransition.Fade),
+                Notify("Credenciales inválidas", NotificationType.Error)
+            )
+    - GoRegisterBtn:
+        Control: Button
+        Properties:
+          Text: ="Crear cuenta de conductor"
+          X: =30
+          Y: =440
+          Width: =Parent.Width - 60
+          Fill: =RGBA(255, 255, 255, 0)
+          OnSelect: =Navigate(Register, ScreenTransition.Cover)

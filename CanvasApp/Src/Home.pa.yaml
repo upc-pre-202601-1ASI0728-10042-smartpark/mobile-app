@@ -1,0 +1,94 @@
+Home:
+  Control: Screen
+  Properties:
+    Fill: =RGBA(244, 246, 249, 1)
+    OnVisible: |
+      =Set(gblSummary, SmartParkAPI.GetOccupancySummary({lotId: "LOT-JOCKEY", Authorization: gblToken}))
+  Children:
+    - HeaderBar:
+        Control: Rectangle
+        Properties:
+          Fill: =RGBA(21, 101, 192, 1)
+          X: =0
+          Y: =0
+          Width: =Parent.Width
+          Height: =90
+    - Greeting:
+        Control: Label
+        Properties:
+          Text: ="Hola, " & Coalesce(gblFullName, "conductor")
+          Color: =RGBA(255, 255, 255, 1)
+          Size: =18
+          FontWeight: =FontWeight.Semibold
+          X: =20
+          Y: =40
+          Width: =Parent.Width - 40
+          Height: =36
+    - AvailCard:
+        Control: Rectangle
+        Properties:
+          Fill: =RGBA(255, 255, 255, 1)
+          X: =20
+          Y: =120
+          Width: =Parent.Width - 40
+          Height: =150
+    - FreeCount:
+        Control: Label
+        Properties:
+          Text: =If(IsBlank(gblSummary), "—", Text(gblSummary.totalSpaces - gblSummary.occupiedSpaces))
+          Size: =44
+          FontWeight: =FontWeight.Bold
+          Color: =RGBA(46, 125, 50, 1)
+          Align: =Align.Center
+          X: =20
+          Y: =140
+          Width: =Parent.Width - 40
+          Height: =70
+    - FreeLabel:
+        Control: Label
+        Properties:
+          Text: ="espacios disponibles"
+          Align: =Align.Center
+          Color: =RGBA(90, 98, 110, 1)
+          X: =20
+          Y: =210
+          Width: =Parent.Width - 40
+          Height: =30
+    - RefreshBtn:
+        Control: Button
+        Properties:
+          Text: ="Actualizar"
+          X: =20
+          Y: =290
+          Width: =Parent.Width - 40
+          OnSelect: |
+            =Set(gblSummary, SmartParkAPI.GetOccupancySummary({lotId: "LOT-JOCKEY", Authorization: gblToken}))
+    - ZonesBtn:
+        Control: Button
+        Properties:
+          Text: ="Ver zonas"
+          X: =20
+          Y: =350
+          Width: =Parent.Width - 40
+          OnSelect: =Navigate(Zones, ScreenTransition.Cover)
+    - PushBtn:
+        Control: Button
+        Properties:
+          Text: ="Activar alertas de seguridad"
+          X: =20
+          Y: =410
+          Width: =Parent.Width - 40
+          Fill: =RGBA(0, 191, 165, 1)
+          OnSelect: |
+            =SmartParkAPI.RegisterDeviceToken({token: gblDeviceToken, platform: "Android"}, {Authorization: gblToken});
+            Notify("Recibirás alertas de humo en este dispositivo.", NotificationType.Success)
+    - LogoutBtn:
+        Control: Button
+        Properties:
+          Text: ="Cerrar sesión"
+          X: =20
+          Y: =470
+          Width: =Parent.Width - 40
+          Fill: =RGBA(255, 255, 255, 0)
+          Color: =RGBA(198, 40, 40, 1)
+          OnSelect: =Set(gblToken, Blank()); Navigate(Login, ScreenTransition.Fade)

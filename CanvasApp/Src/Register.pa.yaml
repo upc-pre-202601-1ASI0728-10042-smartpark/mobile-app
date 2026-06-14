@@ -1,0 +1,69 @@
+Register:
+  Control: Screen
+  Properties:
+    Fill: =RGBA(244, 246, 249, 1)
+  Children:
+    - RegTitle:
+        Control: Label
+        Properties:
+          Text: ="Crear cuenta"
+          Size: =22
+          FontWeight: =FontWeight.Bold
+          X: =30
+          Y: =60
+          Width: =Parent.Width - 60
+          Height: =40
+    - RegName:
+        Control: TextInput
+        Properties:
+          HintText: ="Nombre completo"
+          X: =30
+          Y: =120
+          Width: =Parent.Width - 60
+    - RegEmail:
+        Control: TextInput
+        Properties:
+          HintText: ="Correo electrónico"
+          X: =30
+          Y: =180
+          Width: =Parent.Width - 60
+    - RegPw:
+        Control: TextInput
+        Properties:
+          HintText: ="Contraseña (mín. 6)"
+          Mode: =TextMode.Password
+          X: =30
+          Y: =240
+          Width: =Parent.Width - 60
+    - RegisterBtn:
+        Control: Button
+        Properties:
+          Text: ="Registrarme"
+          X: =30
+          Y: =310
+          Width: =Parent.Width - 60
+          Fill: =RGBA(21, 101, 192, 1)
+          OnSelect: |
+            =Set(gblAuth,
+                SmartParkAPI.RegisterDriver({
+                    email: Lower(Trim(RegEmail.Text)),
+                    password: RegPw.Text,
+                    fullName: RegName.Text,
+                    role: "Driver"
+                })
+            );
+            If(
+                !IsBlank(gblAuth.token),
+                Set(gblToken, "Bearer " & gblAuth.token); Set(gblFullName, gblAuth.fullName); Navigate(Home, ScreenTransition.Fade),
+                Notify("No se pudo registrar. ¿El correo ya existe?", NotificationType.Error)
+            )
+    - BackToLogin:
+        Control: Button
+        Properties:
+          Text: ="Ya tengo cuenta"
+          X: =30
+          Y: =370
+          Width: =Parent.Width - 60
+          Fill: =RGBA(255, 255, 255, 0)
+          Color: =RGBA(21, 101, 192, 1)
+          OnSelect: =Back()

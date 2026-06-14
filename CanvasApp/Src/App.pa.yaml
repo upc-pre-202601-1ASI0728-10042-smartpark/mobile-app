@@ -1,0 +1,5 @@
+App:
+  Control: AppInfo
+  Properties:
+    BackEnabled: =true
+    StartScreen: =If(IsBlank(gblToken), Login, Home)

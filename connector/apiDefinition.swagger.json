@@ -1,0 +1,455 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "SmartPark API",
+    "description": "API de SmartPark para la app del conductor (Power Apps).",
+    "version": "v1"
+  },
+  "host": "smartpark-api.azurewebsites.net",
+  "basePath": "/api/v1",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "operationId": "RegisterDriver",
+        "summary": "RegisterDriver",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RegisterUserCommand"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/AuthResult"
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "LoginDriver",
+        "summary": "LoginDriver",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LoginQuery"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/AuthResult"
+            }
+          }
+        }
+      }
+    },
+    "/notifications/tokens": {
+      "post": {
+        "operationId": "RegisterDeviceToken",
+        "summary": "RegisterDeviceToken",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RegisterTokenRequest"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/occupancy/summary": {
+      "get": {
+        "operationId": "GetOccupancySummary",
+        "summary": "GetOccupancySummary",
+        "description": "",
+        "parameters": [
+          {
+            "name": "lotId",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/occupancy/zones": {
+      "get": {
+        "operationId": "GetZones",
+        "summary": "GetZones",
+        "description": "",
+        "parameters": [
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ZoneOccupancyDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/occupancy/zones/{zoneId}/spaces": {
+      "get": {
+        "operationId": "GetZoneSpaces",
+        "summary": "GetZoneSpaces",
+        "description": "",
+        "parameters": [
+          {
+            "name": "zoneId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ParkingSpaceDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/alerts/smoke": {
+      "get": {
+        "operationId": "GetSmokeAlerts",
+        "summary": "GetSmokeAlerts",
+        "description": "",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/SmokeAlertDto"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "IngestSmokeAlert",
+        "summary": "IngestSmokeAlert",
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SmokeAlertIngestDto"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "AuthResult": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "nullable": true
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "role": {
+          "type": "string",
+          "nullable": true
+        },
+        "fullName": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "LoginQuery": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "nullable": true
+        },
+        "password": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "ParkingSpaceDto": {
+      "type": "object",
+      "properties": {
+        "spaceId": {
+          "type": "string",
+          "nullable": true
+        },
+        "code": {
+          "type": "string",
+          "nullable": true
+        },
+        "zoneId": {
+          "type": "string",
+          "nullable": true
+        },
+        "levelNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "occupancyState": {
+          "type": "string",
+          "nullable": true
+        },
+        "spaceType": {
+          "type": "string",
+          "nullable": true
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RegisterTokenRequest": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "nullable": true
+        },
+        "platform": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "RegisterUserCommand": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "nullable": true
+        },
+        "password": {
+          "type": "string",
+          "nullable": true
+        },
+        "fullName": {
+          "type": "string",
+          "nullable": true
+        },
+        "role": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "SmokeAlertDto": {
+      "type": "object",
+      "properties": {
+        "detectorId": {
+          "type": "string",
+          "nullable": true
+        },
+        "zoneId": {
+          "type": "string",
+          "nullable": true
+        },
+        "levelNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "smokeDetected": {
+          "type": "boolean"
+        },
+        "smokeLevel": {
+          "type": "number",
+          "format": "double"
+        },
+        "status": {
+          "type": "string",
+          "nullable": true
+        },
+        "lastReading": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SmokeAlertIngestDto": {
+      "type": "object",
+      "properties": {
+        "detectorId": {
+          "type": "string",
+          "nullable": true
+        },
+        "zoneId": {
+          "type": "string",
+          "nullable": true
+        },
+        "levelNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "smokeLevel": {
+          "type": "number",
+          "format": "double"
+        },
+        "detectedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "affectedOccupiedSpaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "ZoneOccupancyDto": {
+      "type": "object",
+      "properties": {
+        "zoneId": {
+          "type": "string",
+          "nullable": true
+        },
+        "code": {
+          "type": "string",
+          "nullable": true
+        },
+        "levelNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "totalSpaces": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "occupiedSpaces": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "occupancyRate": {
+          "type": "number",
+          "format": "double"
+        },
+        "congestionLevel": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

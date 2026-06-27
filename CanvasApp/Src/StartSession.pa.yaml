@@ -1,0 +1,107 @@
+StartSession:
+  Control: Screen
+  Properties:
+    Fill: =RGBA(244, 246, 249, 1)
+  Children:
+    - StartHeader:
+        Control: Rectangle
+        Properties:
+          Fill: =RGBA(21, 101, 192, 1)
+          X: =0
+          Y: =0
+          Width: =Parent.Width
+          Height: =90
+    - StartTitle:
+        Control: Label
+        Properties:
+          Text: ="Registrar entrada"
+          Color: =RGBA(255, 255, 255, 1)
+          Size: =18
+          FontWeight: =FontWeight.Semibold
+          X: =60
+          Y: =40
+          Width: =Parent.Width - 80
+          Height: =36
+    - StartBackBtn:
+        Control: Button
+        Properties:
+          Text: ="<"
+          X: =16
+          Y: =38
+          Width: =40
+          Height: =40
+          Fill: =RGBA(255, 255, 255, 0)
+          OnSelect: =Back()
+    - PlateLabel:
+        Control: Label
+        Properties:
+          Text: ="Placa del vehículo"
+          Color: =RGBA(90, 98, 110, 1)
+          X: =30
+          Y: =120
+          Width: =Parent.Width - 60
+          Height: =24
+    - PlateInput:
+        Control: TextInput
+        Properties:
+          HintText: ="ABC-123"
+          X: =30
+          Y: =148
+          Width: =Parent.Width - 60
+    - ZoneLabel:
+        Control: Label
+        Properties:
+          Text: ="Zona registrada"
+          Color: =RGBA(90, 98, 110, 1)
+          X: =30
+          Y: =210
+          Width: =Parent.Width - 60
+          Height: =24
+    - ZoneInput:
+        Control: TextInput
+        Properties:
+          HintText: ="Código de zona (p. ej. A-1)"
+          X: =30
+          Y: =238
+          Width: =Parent.Width - 60
+    - SpaceLabel:
+        Control: Label
+        Properties:
+          Text: ="Espacio (opcional)"
+          Color: =RGBA(90, 98, 110, 1)
+          X: =30
+          Y: =300
+          Width: =Parent.Width - 60
+          Height: =24
+    - SpaceInput:
+        Control: TextInput
+        Properties:
+          HintText: ="Código de espacio"
+          X: =30
+          Y: =328
+          Width: =Parent.Width - 60
+    - StartSessionBtn:
+        Control: Button
+        Properties:
+          Text: ="Iniciar sesión de estacionamiento"
+          X: =30
+          Y: =400
+          Width: =Parent.Width - 60
+          Fill: =RGBA(0, 191, 165, 1)
+          OnSelect: |
+            =Set(gblSession,
+                SmartParkAPI.StartSession(
+                    {
+                        plate: Upper(Trim(PlateInput.Text)),
+                        zoneId: Trim(ZoneInput.Text),
+                        spaceId: Trim(SpaceInput.Text),
+                        lotId: "LOT-JOCKEY"
+                    },
+                    {Authorization: gblToken}
+                )
+            );
+            If(
+                !IsBlank(gblSession.sessionId),
+                Notify("Entrada registrada. ¡Buena estadía!", NotificationType.Success); Navigate(MySession, ScreenTransition.Cover),
+                Notify("No se pudo registrar la entrada", NotificationType.Error)
+            )

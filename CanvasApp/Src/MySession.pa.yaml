@@ -1,0 +1,127 @@
+MySession:
+  Control: Screen
+  Properties:
+    Fill: =RGBA(244, 246, 249, 1)
+    OnVisible: |
+      =Set(gblSession, SmartParkAPI.GetActiveSession({Authorization: gblToken}))
+  Children:
+    - SessionHeader:
+        Control: Rectangle
+        Properties:
+          Fill: =RGBA(21, 101, 192, 1)
+          X: =0
+          Y: =0
+          Width: =Parent.Width
+          Height: =90
+    - SessionTitle:
+        Control: Label
+        Properties:
+          Text: ="Mi sesión"
+          Color: =RGBA(255, 255, 255, 1)
+          Size: =18
+          FontWeight: =FontWeight.Semibold
+          X: =60
+          Y: =40
+          Width: =Parent.Width - 80
+          Height: =36
+    - SessionBackBtn:
+        Control: Button
+        Properties:
+          Text: ="<"
+          X: =16
+          Y: =38
+          Width: =40
+          Height: =40
+          Fill: =RGBA(255, 255, 255, 0)
+          OnSelect: =Back()
+    - SessionCard:
+        Control: Rectangle
+        Properties:
+          Fill: =RGBA(255, 255, 255, 1)
+          X: =20
+          Y: =120
+          Width: =Parent.Width - 40
+          Height: =300
+    - LocationLabel:
+        Control: Label
+        Properties:
+          Text: ="Ubicación registrada"
+          Color: =RGBA(90, 98, 110, 1)
+          X: =40
+          Y: =140
+          Width: =Parent.Width - 80
+          Height: =24
+    - LocationValue:
+        Control: Label
+        Properties:
+          Text: =If(IsBlank(gblSession), "—", Coalesce(gblSession.zoneCode, gblSession.zoneId) & " · " & Coalesce(gblSession.spaceCode, "sin espacio"))
+          Size: =18
+          FontWeight: =FontWeight.Semibold
+          X: =40
+          Y: =164
+          Width: =Parent.Width - 80
+          Height: =32
+    - ElapsedLabel:
+        Control: Label
+        Properties:
+          Text: ="Tiempo transcurrido"
+          Color: =RGBA(90, 98, 110, 1)
+          X: =40
+          Y: =212
+          Width: =Parent.Width - 80
+          Height: =24
+    - ElapsedValue:
+        Control: Label
+        Properties:
+          Text: =If(IsBlank(gblSession), "—", Text(gblSession.durationMinutes) & " min")
+          Size: =18
+          FontWeight: =FontWeight.Semibold
+          X: =40
+          Y: =236
+          Width: =Parent.Width - 80
+          Height: =32
+    - CostLabel:
+        Control: Label
+        Properties:
+          Text: ="Costo acumulado"
+          Color: =RGBA(90, 98, 110, 1)
+          X: =40
+          Y: =284
+          Width: =Parent.Width - 80
+          Height: =24
+    - CostValue:
+        Control: Label
+        Properties:
+          Text: =If(IsBlank(gblSession), "—", Coalesce(gblSession.currency, "PYG") & " " & Text(gblSession.accruedCost, "[$-es]#,##0.00"))
+          Size: =28
+          FontWeight: =FontWeight.Bold
+          Color: =RGBA(46, 125, 50, 1)
+          X: =40
+          Y: =308
+          Width: =Parent.Width - 80
+          Height: =48
+    - RefreshSessionBtn:
+        Control: Button
+        Properties:
+          Text: ="Actualizar"
+          X: =20
+          Y: =440
+          Width: =Parent.Width - 40
+          Fill: =RGBA(255, 255, 255, 0)
+          Color: =RGBA(21, 101, 192, 1)
+          OnSelect: |
+            =Set(gblSession, SmartParkAPI.GetActiveSession({Authorization: gblToken}))
+    - FinalizeBtn:
+        Control: Button
+        Properties:
+          Text: ="Registrar salida"
+          X: =20
+          Y: =500
+          Width: =Parent.Width - 40
+          Fill: =RGBA(198, 40, 40, 1)
+          OnSelect: |
+            =Set(gblSession,
+                SmartParkAPI.FinalizeSession(gblSession.sessionId, {Authorization: gblToken})
+            );
+            Notify("Salida registrada. Total: " & Coalesce(gblSession.currency, "PYG") & " " & Text(gblSession.accruedCost, "[$-es]#,##0.00"), NotificationType.Success);
+            Navigate(Home, ScreenTransition.Fade)

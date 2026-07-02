@@ -71,23 +71,57 @@ Home:
           Y: =350
           Width: =Parent.Width - 40
           OnSelect: =Navigate(Zones, ScreenTransition.Cover)
+    - StartSessionBtn:
+        Control: Button
+        Properties:
+          Text: ="Registrar entrada"
+          X: =20
+          Y: =410
+          Width: =Parent.Width - 40
+          Fill: =RGBA(0, 191, 165, 1)
+          OnSelect: =Navigate(StartSession, ScreenTransition.Cover)
+    - MySessionBtn:
+        Control: Button
+        Properties:
+          Text: ="Mi sesión"
+          X: =20
+          Y: =470
+          Width: =Parent.Width - 40
+          OnSelect: =Navigate(MySession, ScreenTransition.Cover)
+    - HistoryBtn:
+        Control: Button
+        Properties:
+          Text: ="Historial de sesiones"
+          X: =20
+          Y: =530
+          Width: =Parent.Width - 40
+          OnSelect: =Navigate(History, ScreenTransition.Cover)
     - PushBtn:
         Control: Button
         Properties:
           Text: ="Activar alertas de seguridad"
           X: =20
-          Y: =410
+          Y: =590
           Width: =Parent.Width - 40
-          Fill: =RGBA(0, 191, 165, 1)
           OnSelect: |
             =SmartParkAPI.RegisterDeviceToken({token: gblDeviceToken, platform: "Android"}, {Authorization: gblToken});
             Notify("Recibirás alertas de humo en este dispositivo.", NotificationType.Success)
+    - PrefsBtn:
+        Control: Button
+        Properties:
+          Text: ="Preferencias de notificación"
+          X: =20
+          Y: =650
+          Width: =Parent.Width - 40
+          Fill: =RGBA(255, 255, 255, 0)
+          Color: =RGBA(21, 101, 192, 1)
+          OnSelect: =Navigate(NotificationPrefs, ScreenTransition.Cover)
     - LogoutBtn:
         Control: Button
         Properties:
           Text: ="Cerrar sesión"
           X: =20
-          Y: =470
+          Y: =710
           Width: =Parent.Width - 40
           Fill: =RGBA(255, 255, 255, 0)
           Color: =RGBA(198, 40, 40, 1)

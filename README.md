@@ -22,8 +22,12 @@ mobile-app/
     ├── App.pa.yaml                 # App: pantalla inicial según sesión
     ├── Login.pa.yaml               # Inicio de sesión del conductor
     ├── Register.pa.yaml            # Registro de conductor (role = Driver)
-    ├── Home.pa.yaml                # Disponibilidad + activar alertas + logout
-    └── Zones.pa.yaml               # Galería de zonas con ocupación
+    ├── Home.pa.yaml                # Disponibilidad + navegación + alertas + logout
+    ├── Zones.pa.yaml               # Galería de zonas con ocupación
+    ├── StartSession.pa.yaml        # Registro de entrada / inicio de sesión
+    ├── MySession.pa.yaml           # Sesión activa: ubicación, tiempo, costo + salida
+    ├── History.pa.yaml             # Historial de sesiones (costo + duración)
+    └── NotificationPrefs.pa.yaml   # Preferencias de notificación (toggles)
 ```
 
 ## Operaciones del connector (`SmartParkAPI`)
@@ -35,6 +39,12 @@ mobile-app/
 | `GetOccupancySummary` | GET `/occupancy/summary` | Espacios disponibles (Home) |
 | `GetZones` | GET `/occupancy/zones` | Lista de zonas |
 | `RegisterDeviceToken` | POST `/notifications/tokens` | Activar alertas push (US-32) |
+| `StartSession` | POST `/sessions` | Registrar entrada (inicia sesión) |
+| `GetActiveSession` | GET `/sessions/active` | Cargar la sesión activa (Mi sesión) |
+| `FinalizeSession` | PATCH `/sessions/{sessionId}/finalize` | Registrar salida / cierre |
+| `GetSessionHistory` | GET `/sessions/history` | Historial de sesiones |
+| `GetNotificationPreferences` | GET `/notifications/preferences` | Cargar preferencias |
+| `UpdateNotificationPreferences` | PUT `/notifications/preferences` | Guardar preferencias |
 
 Las operaciones protegidas reciben el header **`Authorization`** = `"Bearer " & gblToken`
 (el token se obtiene en el login y se guarda en la variable global `gblToken`).
@@ -55,7 +65,8 @@ La app está como código `.pa.yaml` (validado con `pac canvas validate`). Dos c
 **A) En Power Apps Studio (recomendado):**
 1. **Create** → **Canvas app** → formato **Teléfono**.
 2. Agrega la conexión **SmartParkAPI** (Data → Add data).
-3. Crea las 5 pantallas (Login, Register, Home, Zones) y pega las fórmulas de Power Fx
+3. Crea las pantallas (Login, Register, Home, Zones, StartSession, MySession, History,
+   NotificationPrefs) y pega las fórmulas de Power Fx
    de cada control desde los archivos en `CanvasApp/Src/`. El intellisense de Studio
    confirma la forma exacta de los argumentos de cada operación.
 4. En **App → StartScreen**, usa: `If(IsBlank(gblToken), Login, Home)`.

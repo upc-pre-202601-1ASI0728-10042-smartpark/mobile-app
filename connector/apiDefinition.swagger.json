@@ -242,6 +242,173 @@
           }
         }
       }
+    },
+    "/sessions": {
+      "post": {
+        "operationId": "StartSession",
+        "summary": "StartSession",
+        "description": "Registra la entrada del vehículo e inicia una sesión de estacionamiento.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StartSessionCommand"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/SessionDto"
+            }
+          }
+        }
+      }
+    },
+    "/sessions/active": {
+      "get": {
+        "operationId": "GetActiveSession",
+        "summary": "GetActiveSession",
+        "description": "Devuelve la sesión de estacionamiento activa del conductor.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/SessionDto"
+            }
+          }
+        }
+      }
+    },
+    "/sessions/history": {
+      "get": {
+        "operationId": "GetSessionHistory",
+        "summary": "GetSessionHistory",
+        "description": "Lista las sesiones de estacionamiento anteriores del conductor.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/SessionDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions/{sessionId}/finalize": {
+      "patch": {
+        "operationId": "FinalizeSession",
+        "summary": "FinalizeSession",
+        "description": "Registra la salida y cierra la sesión, calculando duración y costo.",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/SessionDto"
+            }
+          }
+        }
+      }
+    },
+    "/notifications/preferences": {
+      "get": {
+        "operationId": "GetNotificationPreferences",
+        "summary": "GetNotificationPreferences",
+        "description": "Devuelve las preferencias de notificación del conductor.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/NotificationPreferencesDto"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "UpdateNotificationPreferences",
+        "summary": "UpdateNotificationPreferences",
+        "description": "Actualiza las preferencias de notificación del conductor.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/NotificationPreferencesDto"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "description": "Bearer <token JWT del conductor>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/NotificationPreferencesDto"
+            }
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -413,6 +580,101 @@
             "type": "string"
           },
           "nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "StartSessionCommand": {
+      "type": "object",
+      "properties": {
+        "plate": {
+          "type": "string",
+          "nullable": true
+        },
+        "zoneId": {
+          "type": "string",
+          "nullable": true
+        },
+        "spaceId": {
+          "type": "string",
+          "nullable": true
+        },
+        "lotId": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "SessionDto": {
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "nullable": true
+        },
+        "plate": {
+          "type": "string",
+          "nullable": true
+        },
+        "zoneId": {
+          "type": "string",
+          "nullable": true
+        },
+        "zoneCode": {
+          "type": "string",
+          "nullable": true
+        },
+        "spaceCode": {
+          "type": "string",
+          "nullable": true
+        },
+        "lotId": {
+          "type": "string",
+          "nullable": true
+        },
+        "status": {
+          "type": "string",
+          "nullable": true
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endedAt": {
+          "type": "string",
+          "format": "date-time",
+          "nullable": true
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "accruedCost": {
+          "type": "number",
+          "format": "double"
+        },
+        "currency": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "NotificationPreferencesDto": {
+      "type": "object",
+      "properties": {
+        "smokeAlerts": {
+          "type": "boolean"
+        },
+        "availabilityAlerts": {
+          "type": "boolean"
+        },
+        "sessionReminders": {
+          "type": "boolean"
+        },
+        "promotions": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false

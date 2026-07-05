@@ -416,20 +416,17 @@
       "type": "object",
       "properties": {
         "token": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "expiresAt": {
           "type": "string",
           "format": "date-time"
         },
         "role": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "fullName": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         }
       },
       "additionalProperties": false
@@ -438,12 +435,10 @@
       "type": "object",
       "properties": {
         "email": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "password": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         }
       },
       "additionalProperties": false
@@ -452,28 +447,23 @@
       "type": "object",
       "properties": {
         "spaceId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "code": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "zoneId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "levelNumber": {
           "type": "integer",
           "format": "int32"
         },
         "occupancyState": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "spaceType": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "lastUpdated": {
           "type": "string",
@@ -486,12 +476,10 @@
       "type": "object",
       "properties": {
         "token": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "platform": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         }
       },
       "additionalProperties": false
@@ -500,20 +488,16 @@
       "type": "object",
       "properties": {
         "email": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "password": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "fullName": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "role": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         }
       },
       "additionalProperties": false
@@ -522,12 +506,10 @@
       "type": "object",
       "properties": {
         "detectorId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "zoneId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "levelNumber": {
           "type": "integer",
@@ -541,8 +523,7 @@
           "format": "double"
         },
         "status": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "lastReading": {
           "type": "string",
@@ -555,12 +536,10 @@
       "type": "object",
       "properties": {
         "detectorId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "zoneId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "levelNumber": {
           "type": "integer",
@@ -578,8 +557,7 @@
           "type": "array",
           "items": {
             "type": "string"
-          },
-          "nullable": true
+          }
         }
       },
       "additionalProperties": false
@@ -588,20 +566,16 @@
       "type": "object",
       "properties": {
         "plate": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "zoneId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "spaceId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "lotId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         }
       },
       "additionalProperties": false
@@ -610,32 +584,25 @@
       "type": "object",
       "properties": {
         "sessionId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "plate": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "zoneId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "zoneCode": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "spaceCode": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "lotId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "status": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "startedAt": {
           "type": "string",
@@ -643,8 +610,7 @@
         },
         "endedAt": {
           "type": "string",
-          "format": "date-time",
-          "nullable": true
+          "format": "date-time"
         },
         "durationMinutes": {
           "type": "integer",
@@ -655,8 +621,7 @@
           "format": "double"
         },
         "currency": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         }
       },
       "additionalProperties": false
@@ -683,12 +648,10 @@
       "type": "object",
       "properties": {
         "zoneId": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "code": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         },
         "levelNumber": {
           "type": "integer",
@@ -707,8 +670,7 @@
           "format": "double"
         },
         "congestionLevel": {
-          "type": "string",
-          "nullable": true
+          "type": "string"
         }
       },
       "additionalProperties": false

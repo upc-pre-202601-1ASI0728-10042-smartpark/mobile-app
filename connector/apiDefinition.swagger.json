@@ -82,11 +82,11 @@
             }
           },
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -109,11 +109,11 @@
             "type": "string"
           },
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -136,11 +136,11 @@
             "type": "integer"
           },
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -169,11 +169,11 @@
             "type": "string"
           },
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -196,11 +196,11 @@
         "description": "",
         "parameters": [
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -229,11 +229,11 @@
             }
           },
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -247,7 +247,7 @@
       "post": {
         "operationId": "StartSession",
         "summary": "StartSession",
-        "description": "Registra la entrada del vehículo e inicia una sesión de estacionamiento.",
+        "description": "Registra la entrada del veh\u00edculo e inicia una sesi\u00f3n de estacionamiento.",
         "parameters": [
           {
             "name": "body",
@@ -258,11 +258,11 @@
             }
           },
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -279,14 +279,14 @@
       "get": {
         "operationId": "GetActiveSession",
         "summary": "GetActiveSession",
-        "description": "Devuelve la sesión de estacionamiento activa del conductor.",
+        "description": "Devuelve la sesi\u00f3n de estacionamiento activa del conductor.",
         "parameters": [
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -306,11 +306,11 @@
         "description": "Lista las sesiones de estacionamiento anteriores del conductor.",
         "parameters": [
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -319,7 +319,7 @@
             "schema": {
               "type": "array",
               "items": {
-                "$ref": "#/definitions/SessionDto"
+                "$ref": "#/definitions/SessionHistoryItemDto"
               }
             }
           }
@@ -330,7 +330,7 @@
       "patch": {
         "operationId": "FinalizeSession",
         "summary": "FinalizeSession",
-        "description": "Registra la salida y cierra la sesión, calculando duración y costo.",
+        "description": "Registra la salida y cierra la sesi\u00f3n, calculando duraci\u00f3n y costo.",
         "parameters": [
           {
             "name": "sessionId",
@@ -339,11 +339,11 @@
             "type": "string"
           },
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -360,14 +360,14 @@
       "get": {
         "operationId": "GetNotificationPreferences",
         "summary": "GetNotificationPreferences",
-        "description": "Devuelve las preferencias de notificación del conductor.",
+        "description": "Devuelve las preferencias de notificaci\u00f3n del conductor.",
         "parameters": [
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -382,7 +382,7 @@
       "put": {
         "operationId": "UpdateNotificationPreferences",
         "summary": "UpdateNotificationPreferences",
-        "description": "Actualiza las preferencias de notificación del conductor.",
+        "description": "Actualiza las preferencias de notificaci\u00f3n del conductor.",
         "parameters": [
           {
             "name": "body",
@@ -393,11 +393,11 @@
             }
           },
           {
-            "name": "Authorization",
+            "name": "X-Auth-Token",
             "in": "header",
             "required": true,
             "type": "string",
-            "description": "Bearer <token JWT del conductor>"
+            "description": "Token JWT del conductor (formato: Bearer <token>)"
           }
         ],
         "responses": {
@@ -616,12 +616,9 @@
           "type": "integer",
           "format": "int32"
         },
-        "accruedCost": {
+        "accumulatedCost": {
           "type": "number",
           "format": "double"
-        },
-        "currency": {
-          "type": "string"
         }
       },
       "additionalProperties": false
@@ -671,6 +668,40 @@
         },
         "congestionLevel": {
           "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SessionHistoryItemDto": {
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "vehicleLocation": {
+          "type": "string"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "durationMinutes": {
+          "type": "number",
+          "format": "double"
+        },
+        "cost": {
+          "type": "number",
+          "format": "double"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "isActive": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
